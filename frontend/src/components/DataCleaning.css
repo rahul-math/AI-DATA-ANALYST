@@ -1,0 +1,98 @@
+.clean-card{
+    background:white;
+    border-radius:18px;
+    padding:30px;
+    margin-top:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.clean-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.clean-header h2{
+    margin:0;
+    color:#111827;
+}
+
+.clean-header p{
+    color:#6b7280;
+    margin-top:8px;
+}
+
+.clean-btn{
+    border:none;
+    background:#2563eb;
+    color:white;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.clean-btn:hover{
+    background:#1d4ed8;
+}
+
+.clean-btn:disabled{
+    opacity:.7;
+    cursor:not-allowed;
+}
+
+.clean-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+}
+
+.clean-box{
+    background:#f8fafc;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    padding:22px;
+    text-align:center;
+}
+
+.clean-box h3{
+    margin:0;
+    color:#2563eb;
+    font-size:34px;
+}
+
+.clean-box span{
+    display:block;
+    margin-top:10px;
+    color:#4b5563;
+    font-weight:500;
+}
+
+.download-section{
+    margin-top:35px;
+    display:flex;
+    gap:15px;
+}
+
+.download-btn{
+    border:none;
+    background:#10b981;
+    color:white;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.download-btn:hover{
+    background:#059669;
+}
+
+.download-btn.excel{
+    background:#0f766e;
+}
+
+.download-btn.excel:hover{
+    background:#115e59;
+}

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment files
+.env
+.env.local
+
+# Node
+node_modules/
+
+# Uploaded/generated files
+backend/uploads/
+backend/charts/
+backend/indexes/
+
+# OS
+.DS_Store
+Thumbs.db
