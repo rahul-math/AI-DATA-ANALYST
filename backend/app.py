@@ -71,15 +71,15 @@ app.mount(
 # API Routes
 # =========================
 
-#app.include_router(upload_router)
-#app.include_router(clean_router)
-#app.include_router(statistics_router)
-#app.include_router(visualize_router)
-#app.include_router(ai_router)
-#app.include_router(index_router)
-#app.include_router(chat_router)
-#app.include_router(ai_chart_router)
-#app.include_router(quality_router)
+app.include_router(upload_router)
+app.include_router(clean_router)
+app.include_router(statistics_router)
+app.include_router(visualize_router)
+app.include_router(ai_router)
+app.include_router(index_router)
+app.include_router(chat_router)
+app.include_router(ai_chart_router)
+app.include_router(quality_router)
 
 # =========================
 # Health Check

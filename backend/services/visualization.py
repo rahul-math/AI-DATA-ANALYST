@@ -14,7 +14,7 @@ def get_plt():
 
 def save_chart(plt, filename):
     plt.tight_layout()
-    plt.savefig(CHART_DIR / filename)
+    plt.savefig(CHART_DIR / filename, dpi=150, bbox_inches="tight")
     plt.close()
     return filename
 
@@ -26,7 +26,7 @@ def generate_visualizations(df: pd.DataFrame):
     generated = []
 
     numeric = df.select_dtypes(include="number")
-    categorical = df.select_dtypes(include="object")
+    categorical = df.select_dtypes(include=["object", "category"])
 
     # ---------------- Histogram ----------------
 
@@ -41,9 +41,12 @@ def generate_visualizations(df: pd.DataFrame):
 
         plt.title(f"{col} Distribution")
 
-        filename = f"{col}_histogram.png"
-
-        generated.append(save_chart(plt, filename))
+        generated.append(
+            save_chart(
+                plt,
+                f"{col}_histogram.png"
+            )
+        )
 
     # ---------------- Box Plot ----------------
 
@@ -53,11 +56,14 @@ def generate_visualizations(df: pd.DataFrame):
 
         plt.boxplot(df[col].dropna())
 
-        plt.title(f"{col} Boxplot")
+        plt.title(f"{col} Box Plot")
 
-        filename = f"{col}_boxplot.png"
-
-        generated.append(save_chart(plt, filename))
+        generated.append(
+            save_chart(
+                plt,
+                f"{col}_boxplot.png"
+            )
+        )
 
     # ---------------- Bar Chart ----------------
 
@@ -71,9 +77,12 @@ def generate_visualizations(df: pd.DataFrame):
 
             plt.title(col)
 
-            filename = f"{col}_bar.png"
-
-            generated.append(save_chart(plt, filename))
+            generated.append(
+                save_chart(
+                    plt,
+                    f"{col}_bar.png"
+                )
+            )
 
     # ---------------- Pie Chart ----------------
 
@@ -89,14 +98,16 @@ def generate_visualizations(df: pd.DataFrame):
             )
 
             plt.ylabel("")
-
             plt.title(col)
 
-            filename = f"{col}_pie.png"
+            generated.append(
+                save_chart(
+                    plt,
+                    f"{col}_pie.png"
+                )
+            )
 
-            generated.append(save_chart(plt, filename))
-
-    # ---------------- Scatter Plot ----------------
+    # ---------------- Scatter ----------------
 
     if len(numeric.columns) >= 2:
 
@@ -110,11 +121,14 @@ def generate_visualizations(df: pd.DataFrame):
         plt.xlabel(x)
         plt.ylabel(y)
 
-        plt.title("Scatter Plot")
+        plt.title(f"{x} vs {y}")
 
-        filename = "scatter.png"
-
-        generated.append(save_chart(plt, filename))
+        generated.append(
+            save_chart(
+                plt,
+                "scatter.png"
+            )
+        )
 
     # ---------------- Heatmap ----------------
 
@@ -141,9 +155,12 @@ def generate_visualizations(df: pd.DataFrame):
 
         plt.title("Correlation Heatmap")
 
-        filename = "heatmap.png"
-
-        generated.append(save_chart(plt, filename))
+        generated.append(
+            save_chart(
+                plt,
+                "heatmap.png"
+            )
+        )
 
     return generated
 
@@ -153,11 +170,8 @@ def generate_ai_visualization(df: pd.DataFrame, instruction: dict):
     plt = get_plt()
 
     chart = instruction.get("chart", "").lower()
-
     x = instruction.get("x")
     y = instruction.get("y")
-
-    # ---------------- Histogram ----------------
 
     if chart == "histogram":
 
@@ -170,9 +184,10 @@ def generate_ai_visualization(df: pd.DataFrame, instruction: dict):
 
         plt.title(f"{x} Distribution")
 
-        return save_chart(plt, f"{x}_histogram.png")
-
-    # ---------------- Box Plot ----------------
+        return save_chart(
+            plt,
+            f"{x}_histogram.png"
+        )
 
     elif chart == "box":
 
@@ -182,9 +197,10 @@ def generate_ai_visualization(df: pd.DataFrame, instruction: dict):
 
         plt.title(f"{y} Box Plot")
 
-        return save_chart(plt, f"{y}_box.png")
-
-    # ---------------- Scatter ----------------
+        return save_chart(
+            plt,
+            f"{y}_box.png"
+        )
 
     elif chart == "scatter":
 
@@ -197,9 +213,10 @@ def generate_ai_visualization(df: pd.DataFrame, instruction: dict):
 
         plt.title(f"{x} vs {y}")
 
-        return save_chart(plt, f"{x}_{y}_scatter.png")
-
-    # ---------------- Line ----------------
+        return save_chart(
+            plt,
+            f"{x}_{y}_scatter.png"
+        )
 
     elif chart == "line":
 
@@ -212,9 +229,10 @@ def generate_ai_visualization(df: pd.DataFrame, instruction: dict):
 
         plt.title(f"{x} vs {y}")
 
-        return save_chart(plt, f"{x}_{y}_line.png")
-
-    # ---------------- Bar ----------------
+        return save_chart(
+            plt,
+            f"{x}_{y}_line.png"
+        )
 
     elif chart == "bar":
 
@@ -224,9 +242,10 @@ def generate_ai_visualization(df: pd.DataFrame, instruction: dict):
 
         plt.title(x)
 
-        return save_chart(plt, f"{x}_bar.png")
-
-    # ---------------- Pie ----------------
+        return save_chart(
+            plt,
+            f"{x}_bar.png"
+        )
 
     elif chart == "pie":
 
@@ -238,12 +257,12 @@ def generate_ai_visualization(df: pd.DataFrame, instruction: dict):
         )
 
         plt.ylabel("")
-
         plt.title(x)
 
-        return save_chart(plt, f"{x}_pie.png")
-
-    # ---------------- Heatmap ----------------
+        return save_chart(
+            plt,
+            f"{x}_pie.png"
+        )
 
     elif chart == "heatmap":
 
@@ -270,8 +289,10 @@ def generate_ai_visualization(df: pd.DataFrame, instruction: dict):
 
         plt.title("Correlation Heatmap")
 
-        return save_chart(plt, "heatmap.png")
+        return save_chart(
+            plt,
+            "heatmap.png"
+        )
 
     else:
-
         raise ValueError("Unsupported chart type")
