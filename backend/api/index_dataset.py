@@ -14,6 +14,8 @@ router = APIRouter(
 
 UPLOAD_DIR = Path("uploads")
 
+MAX_ROWS = 1000
+
 
 @router.post("/{filename}")
 async def index_dataset(filename: str):
@@ -21,19 +23,33 @@ async def index_dataset(filename: str):
     file = UPLOAD_DIR / filename
 
     if not file.exists():
-        raise HTTPException(404, "Dataset not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Dataset not found"
+        )
 
-    if file.suffix == ".csv":
+    if file.suffix.lower() == ".csv":
         df = pd.read_csv(file)
     else:
         df = pd.read_excel(file)
 
+    if len(df) > MAX_ROWS:
+        df = df.iloc[:MAX_ROWS]
+
     texts = dataframe_to_text(df)
 
-    vectors = create_embeddings(texts)
+    vectors = create_embeddings(
+        texts,
+        batch_size=32
+    )
 
-    save_index(vectors, texts)
+    save_index(
+        vectors,
+        texts
+    )
 
     return {
-        "rows_indexed": len(texts)
+        "success": True,
+        "rows_indexed": len(texts),
+        "message": "Dataset indexed successfully."
     }

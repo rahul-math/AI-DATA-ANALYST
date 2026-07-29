@@ -6,9 +6,6 @@ import pandas as pd
 from fastapi import APIRouter, File, UploadFile, HTTPException
 
 from services.profile import profile_dataset
-from services.dataset_to_text import dataframe_to_text
-from services.embeddings import create_embeddings
-from services.vector_store import save_index
 from services.dataset_manager import dataset_manager
 
 router = APIRouter(
@@ -21,24 +18,14 @@ UPLOAD_DIR.mkdir(exist_ok=True)
 
 
 def clean_dataframe(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Convert DataFrame into JSON-safe values.
-    """
-
     df = df.copy()
 
-    # Convert datetime columns to strings
     for col in df.columns:
         if pd.api.types.is_datetime64_any_dtype(df[col]):
             df[col] = df[col].astype(str)
 
-    # Replace infinities
     df.replace([np.inf, -np.inf], np.nan, inplace=True)
-
-    # Convert all columns to object type
     df = df.astype(object)
-
-    # Replace NaN with None
     df = df.where(pd.notnull(df), None)
 
     return df
@@ -78,40 +65,21 @@ async def upload_dataset(file: UploadFile = File(...)):
             detail=f"Could not read dataset: {str(e)}"
         )
 
-    # Store latest dataset
     dataset_manager.set_dataset(df, file.filename)
 
-    # -----------------------------
-    # Create FAISS index
-    # -----------------------------
-    texts = dataframe_to_text(df)
-    vectors = create_embeddings(texts)
-    save_index(vectors, texts)
-
-    print(f"Indexed {len(texts)} rows from {file.filename}")
-
-    # -----------------------------
-    # Dataset preview
-    # -----------------------------
     preview = (
         clean_dataframe(df.head(5))
         .to_dict(orient="records")
     )
 
-    # -----------------------------
-    # Dataset profile
-    # -----------------------------
     profile = profile_dataset(df)
-    print("\n==========================")
-    print("Duplicate Count:", profile["duplicates"])
-    print("==========================\n")
 
     return {
         "success": True,
         "filename": file.filename,
         "rows": int(df.shape[0]),
         "columns": int(df.shape[1]),
-        "rows_indexed": len(texts),
         "profile": profile,
         "preview": preview,
+        "message": "Dataset uploaded successfully. Click 'Index Dataset' to enable AI search."
     }

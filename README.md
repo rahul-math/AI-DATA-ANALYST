@@ -1,11 +1,20 @@
 # 📊 AI Data Analyst
 
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.116-green?logo=fastapi)
+![React](https://img.shields.io/badge/React-19-blue?logo=react)
+![Gemini](https://img.shields.io/badge/Google-Gemini-orange)
+![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-black)
+![FAISS](https://img.shields.io/badge/FAISS-VectorDB-red)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+
 An AI-powered data analysis platform that allows users to upload datasets, automatically analyze data quality, generate statistics, create visualizations, and interact with their data using natural language.
 
-Built with **FastAPI**, **React**, **FAISS**, **Sentence Transformers**, and **Google Gemini**, the application combines Retrieval-Augmented Generation (RAG) with traditional data analytics to deliver intelligent insights from tabular datasets.
+Built with **FastAPI**, **React**, **FAISS**, **Sentence Transformers**, **Google Gemini**, and **Ollama**, the application combines Retrieval-Augmented Generation (RAG) with traditional data analytics to deliver intelligent insights from tabular datasets.
+
+The application supports **multiple LLM providers**, allowing users to switch seamlessly between **Google Gemini (Cloud)** and **Ollama (Local AI Models)**.
 
 ---
-
 # 🚀 Features
 
 ## 📂 Dataset Management
@@ -90,8 +99,8 @@ The system:
 
 1. Converts the question into embeddings.
 2. Searches relevant rows using FAISS.
-3. Sends only relevant context to Gemini.
-4. Generates an accurate answer.
+3. Sends only the relevant context to the selected AI provider.
+4. Generates an accurate response using **Google Gemini** or **Ollama**.
 
 ---
 
@@ -124,25 +133,56 @@ The AI selects the appropriate visualization automatically.
 
 ---
 
+## 🤖 Multi-LLM Support
+
+Choose your preferred AI provider:
+
+- **Google Gemini**
+  - Cloud-based AI
+  - Fast responses
+  - Advanced reasoning
+
+- **Ollama**
+  - Local AI inference
+  - Privacy-friendly
+  - Offline support
+  - Supports multiple open-source models
+
+Supported Ollama models include:
+
+- Llama 3
+- Llama 3.1
+- Gemma
+- Mistral
+- Phi
+- DeepSeek
+- Any Ollama-compatible model
+
+---
+
 # 🏗️ System Architecture
 
 ```
-                    React Frontend
+                      React Frontend
                            │
                            │ REST API
                            ▼
                     FastAPI Backend
                            │
-        ┌──────────────────┼──────────────────┐
-        │                  │                  │
-        ▼                  ▼                  ▼
- Dataset Processing    FAISS Search     Gemini AI
-        │                  │                  │
-        ▼                  ▼                  ▼
- SentenceTransformer   Context Retrieval   AI Analysis
-        │
-        ▼
-   Vector Embeddings
+        ┌──────────────────┼────────────────────┐
+        │                  │                    │
+        ▼                  ▼                    ▼
+ Dataset Processing    FAISS Search       AI Router
+        │                  │                    │
+        ▼                  ▼            ┌───────────────┐
+ SentenceTransformer Context Retrieval  │               │
+        │                               ▼               ▼
+        ▼                         Google Gemini      Ollama
+   Vector Embeddings                    │               │
+        └───────────────────────────────┴───────────────┘
+                           │
+                           ▼
+                    Intelligent Response
 ```
 
 ---
@@ -168,8 +208,13 @@ Embedding Search
 Relevant Dataset Context
       │
       ▼
-Google Gemini
+AI Router
       │
+ ┌────┴─────┐
+ ▼          ▼
+Gemini    Ollama
+ │          │
+ └────┬─────┘
       ▼
 Final Answer
 ```
@@ -196,6 +241,7 @@ Final Answer
 ## AI
 
 - Google Gemini
+- Ollama
 - Sentence Transformers
 - FAISS
 
@@ -275,10 +321,15 @@ Create `.env`
 ```env
 AI_PROVIDER=gemini
 
+# Google Gemini
 GEMINI_API_KEY=YOUR_API_KEY
-
 GEMINI_MODEL=gemini-2.5-flash
 
+# Ollama
+OLLAMA_URL=http://localhost:11434
+OLLAMA_MODEL=llama3.2:3b
+
+# Frontend
 FRONTEND_URL=http://localhost:5173
 ```
 
@@ -346,13 +397,15 @@ VITE_API_URL=https://your-render-url.onrender.com
 Backend
 
 ```env
-AI_PROVIDER=gemini
+AI_PROVIDER
 
-GEMINI_API_KEY=
+GEMINI_API_KEY
+GEMINI_MODEL
 
-GEMINI_MODEL=gemini-2.5-flash
+OLLAMA_URL
+OLLAMA_MODEL
 
-FRONTEND_URL=
+FRONTEND_URL
 ```
 
 Frontend
@@ -363,18 +416,6 @@ VITE_API_URL=
 
 ---
 
-# 📷 Screenshots
-
-Add screenshots here.
-
-- Dashboard
-- Upload Dataset
-- AI Chat
-- Quality Report
-- AI Insights
-- AI Charts
-
----
 
 # 🔮 Future Improvements
 
